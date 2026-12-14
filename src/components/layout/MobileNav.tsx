@@ -2,11 +2,11 @@ import { NavLink } from 'react-router-dom';
 import { FileText, Home, Image, Presentation, Settings } from 'lucide-react';
 
 const MOBILE_ITEMS = [
-  { label: 'Home', to: '/', icon: Home },
-  { label: 'OCR', to: '/image-to-text', icon: Image },
-  { label: 'PDF', to: '/pdf-to-text', icon: FileText },
-  { label: 'PPTX', to: '/pptx-to-pdf', icon: Presentation },
-  { label: 'Settings', to: '/settings', icon: Settings },
+  { label: 'Home', ariaLabel: 'DocuFlow Home Dashboard', to: '/', icon: Home },
+  { label: 'OCR', ariaLabel: 'Image to Text OCR', to: '/image-to-text', icon: Image },
+  { label: 'PDF', ariaLabel: 'PDF to Text', to: '/pdf-to-text', icon: FileText },
+  { label: 'PPTX', ariaLabel: 'PowerPoint to PDF', to: '/pptx-to-pdf', icon: Presentation },
+  { label: 'Settings', ariaLabel: 'Workspace Settings', to: '/settings', icon: Settings },
 ];
 
 export function MobileNav() {
@@ -23,6 +23,7 @@ export function MobileNav() {
               key={item.to}
               to={item.to}
               end={item.to === '/'}
+              aria-label={item.ariaLabel}
               className={({ isActive }) =>
                 `flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium transition-colors ${
                   isActive
@@ -40,4 +41,3 @@ export function MobileNav() {
     </nav>
   );
 }
-

@@ -26,9 +26,9 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
           >
             <Menu className="h-5 w-5" />
           </button>
-          <h1 className="text-base font-semibold tracking-tight text-slate-900 sm:text-lg dark:text-slate-100">
+          <span className="text-base font-semibold tracking-tight text-slate-900 sm:text-lg dark:text-slate-100">
             {pageTitle}
-          </h1>
+          </span>
         </div>
 
         <div className="flex items-center gap-2">

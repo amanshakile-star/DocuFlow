@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   CheckCircle2,
@@ -17,6 +18,7 @@ import { ImageDropzone, ImageValidationBanner } from '@/components/upload/ImageD
 import { ExtractedTextEditor } from '@/components/editor/ExtractedTextEditor';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { PrivacyNotice } from '@/components/common/PrivacyNotice';
+import { RelatedToolsStrip } from '@/components/common/RelatedToolsStrip';
 import { usePreferences } from '@/hooks/usePreferences';
 import { useProcessingHistory } from '@/hooks/useProcessingHistory';
 import { preprocessImageForOcr } from '@/services/ocr/imagePreprocessor';
@@ -254,9 +256,9 @@ export function ImageToTextPage() {
               </StatusBadge>
               <StatusBadge tone="blue">Tesseract.js Web Worker</StatusBadge>
             </div>
-            <h2 className="mt-2 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+            <h1 className="mt-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
               Image to Text (OCR)
-            </h2>
+            </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
               Extract text from photographs, screenshots, and scanned pages directly on your device.
             </p>
@@ -307,9 +309,9 @@ export function ImageToTextPage() {
           <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
               <div className="min-w-0">
-                <h3 className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <h2 className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                   {selectedFile.name}
-                </h3>
+                </h2>
                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                   {selectedFile.type || 'image'} · {formatBytes(selectedFile.size)}
                   {imageDimensions
@@ -516,10 +518,34 @@ export function ImageToTextPage() {
         <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
           <span>
-            First-time OCR downloads the selected language model (~2–15 MB depending on language) once and caches it locally in your browser for future offline use.
+            First-time OCR downloads the selected language model (~2–15 MB depending on language) once and caches it locally in your browser for future offline use. You can configure your default OCR language in{' '}
+            <Link to="/settings" className="font-semibold text-blue-600 hover:underline dark:text-blue-400">
+              Workspace Settings
+            </Link>
+            .
           </span>
         </div>
       )}
+
+      <RelatedToolsStrip
+        links={[
+          {
+            label: 'PDF to Text',
+            description: 'Extract text from digital or scanned PDF pages with OCR.',
+            to: '/pdf-to-text',
+          },
+          {
+            label: 'Image to PDF',
+            description: 'Combine JPG, PNG, and WebP images into a multi-page PDF.',
+            to: '/pdf-tools?tool=image-to-pdf',
+          },
+          {
+            label: 'Recent Activity',
+            description: 'Review local metadata for your completed document runs.',
+            to: '/recent-activity',
+          },
+        ]}
+      />
 
       <PrivacyNotice compact />
     </div>

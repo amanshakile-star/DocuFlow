@@ -1,6 +1,12 @@
 import { HardDrive, Lock, ShieldCheck } from 'lucide-react';
 
-export function PrivacyNotice({ compact = false }: { compact?: boolean }) {
+export function PrivacyNotice({
+  compact = false,
+  headingLevel = 'h2',
+}: {
+  compact?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}) {
   if (compact) {
     return (
       <div className="flex items-start gap-3 rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-3.5 text-xs text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-100">
@@ -12,6 +18,8 @@ export function PrivacyNotice({ compact = false }: { compact?: boolean }) {
     );
   }
 
+  const HeadingTag = headingLevel;
+
   return (
     <section
       aria-label="Privacy and data handling notice"
@@ -22,9 +30,9 @@ export function PrivacyNotice({ compact = false }: { compact?: boolean }) {
           <ShieldCheck className="h-5 w-5" />
         </div>
         <div className="space-y-2">
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <HeadingTag className="text-base font-semibold text-slate-900 dark:text-slate-100">
             Privacy Architecture: 100% Local Browser Processing
-          </h3>
+          </HeadingTag>
           <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             DocuFlow runs completely on your device with no backend server, user accounts, or cloud database. All document operations (OCR, PDF extraction, and presentation conversion) execute locally in your browser.
           </p>

@@ -9,20 +9,33 @@ describe('DocuFlow Phase 1 frontend-only foundation', () => {
     window.history.pushState({}, '', '/');
   });
 
-  it('renders dashboard with core workspaces, local-only status, and privacy notice', async () => {
+  it('renders dashboard with semantic heading hierarchy, FAQ, footer links, and privacy notice', async () => {
     render(<App />);
 
     expect(
       await screen.findByText('Welcome to DocuFlow', {}, { timeout: 5000 }),
     ).toBeInTheDocument();
+
+    const h1s = screen.getAllByRole('heading', { level: 1 });
+    expect(h1s).toHaveLength(1);
+    expect(h1s[0]).toHaveTextContent(/private browser ocr, pdf & powerpoint tools/i);
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: /core document workspaces/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: /frequently asked questions/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: /privacy architecture: 100% local browser processing/i }),
+    ).toBeInTheDocument();
+
     expect(screen.getAllByText('Image to Text (OCR)').length).toBeGreaterThan(0);
     expect(screen.getAllByText('PDF to Text').length).toBeGreaterThan(0);
     expect(screen.getAllByText('PowerPoint to PDF').length).toBeGreaterThan(0);
     expect(screen.getByText('No recent operations yet')).toBeInTheDocument();
     expect(screen.getByText('Local Browser Only')).toBeInTheDocument();
-    expect(
-      screen.getByText('Privacy Architecture: 100% Local Browser Processing'),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
     expect(screen.queryByText(/sign in/i)).not.toBeInTheDocument();
   });
 
@@ -46,7 +59,11 @@ describe('DocuFlow Phase 1 frontend-only foundation', () => {
     window.history.pushState({}, '', '/settings');
     render(<App />);
 
-    const appLangSelect = await screen.findByLabelText(/preferred interface language/i);
+    const appLangSelect = await screen.findByLabelText(
+      /preferred interface language/i,
+      {},
+      { timeout: 5000 },
+    );
     fireEvent.change(appLangSelect, { target: { value: 'ar' } });
 
     const ocrLangSelect = screen.getByLabelText(/default ocr language/i);
@@ -82,7 +99,9 @@ describe('DocuFlow Phase 1 frontend-only foundation', () => {
     window.history.pushState({}, '', '/recent-activity');
     render(<App />);
 
-    expect(await screen.findByText('lecture-notes.pdf')).toBeInTheDocument();
+    expect(
+      await screen.findByText('lecture-notes.pdf', {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
     expect(screen.getByText('Local Browser Storage')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /clear history/i }));

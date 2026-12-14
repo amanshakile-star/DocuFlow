@@ -19,6 +19,7 @@ import { ImageValidationBanner } from '@/components/upload/ImageDropzone';
 import { ExtractedTextEditor } from '@/components/editor/ExtractedTextEditor';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { PrivacyNotice } from '@/components/common/PrivacyNotice';
+import { RelatedToolsStrip } from '@/components/common/RelatedToolsStrip';
 import { PdfPageSelector, type PageSelectionMode } from './PdfPageSelector';
 import { usePreferences } from '@/hooks/usePreferences';
 import { useProcessingHistory } from '@/hooks/useProcessingHistory';
@@ -363,9 +364,9 @@ export function PdfToTextPage() {
               </StatusBadge>
               <StatusBadge tone="blue">PDF.js + Tesseract OCR</StatusBadge>
             </div>
-            <h2 className="mt-2 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+            <h1 className="mt-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
               PDF to Text
-            </h2>
+            </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
               Extract embedded text from digital PDFs and automatically run local OCR only on scanned pages.
             </p>
@@ -423,9 +424,9 @@ export function PdfToTextPage() {
           <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
               <div className="min-w-0">
-                <h3 className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <h2 className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                   {selectedFile.name}
-                </h3>
+                </h2>
                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                   {totalPages} {totalPages === 1 ? 'page' : 'pages'} · {formatBytes(selectedFile.size)}
                 </p>
@@ -692,6 +693,26 @@ export function PdfToTextPage() {
           </span>
         </div>
       )}
+
+      <RelatedToolsStrip
+        links={[
+          {
+            label: 'Image to Text (OCR)',
+            description: 'Run OCR directly on photos, screenshots, and scanned images.',
+            to: '/image-to-text',
+          },
+          {
+            label: 'Extract PDF Pages',
+            description: 'Save selected PDF pages into a clean new PDF document.',
+            to: '/pdf-tools?tool=extract',
+          },
+          {
+            label: 'Compress PDF',
+            description: 'Optimize PDF size or re-compress scanned pages locally.',
+            to: '/pdf-tools?tool=compress',
+          },
+        ]}
+      />
 
       <PrivacyNotice compact />
     </div>

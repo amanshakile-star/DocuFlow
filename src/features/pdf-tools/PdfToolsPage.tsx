@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { PrivacyNotice } from '@/components/common/PrivacyNotice';
+import { RelatedToolsStrip } from '@/components/common/RelatedToolsStrip';
 import { MergePdfTool } from './tools/MergePdfTool';
 import { SplitPdfTool } from './tools/SplitPdfTool';
 import { ExtractPagesTool } from './tools/ExtractPagesTool';
@@ -112,9 +113,9 @@ export function PdfToolsPage() {
           </StatusBadge>
           <StatusBadge tone="blue">pdf-lib + PDF.js</StatusBadge>
         </div>
-        <h2 className="mt-2 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+        <h1 className="mt-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
           {activeTool.label}
-        </h2>
+        </h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
           {activeTool.description}
         </p>
@@ -160,6 +161,26 @@ export function PdfToolsPage() {
         {activeToolId === 'compress' && <CompressPdfTool />}
         {activeToolId === 'image-to-pdf' && <ImageToPdfTool />}
       </div>
+
+      <RelatedToolsStrip
+        links={[
+          {
+            label: 'PDF to Text',
+            description: 'Extract text from digital PDFs or run OCR on scanned pages.',
+            to: '/pdf-to-text',
+          },
+          {
+            label: 'Image to Text (OCR)',
+            description: 'Recognize text from photographs and screenshots.',
+            to: '/image-to-text',
+          },
+          {
+            label: 'PowerPoint to PDF',
+            description: 'Preview PPTX slides and convert presentations to PDF.',
+            to: '/pptx-to-pdf',
+          },
+        ]}
+      />
 
       <PrivacyNotice compact />
     </div>

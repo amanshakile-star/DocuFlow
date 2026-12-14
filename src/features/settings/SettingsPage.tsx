@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Check, Download, Globe, HardDrive, Languages, Monitor, Moon, Sun, Trash2 } from 'lucide-react';
 import { usePreferences } from '@/hooks/usePreferences';
 import { usePwaInstall } from '@/hooks/usePwaInstall';
@@ -45,9 +46,9 @@ export function SettingsPage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+          <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Workspace Preferences
-          </h2>
+          </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
             Settings are saved locally in your browser on this device.
           </p>
@@ -65,7 +66,7 @@ export function SettingsPage() {
 
       {/* Theme */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Appearance</h3>
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Appearance</h2>
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
           Choose light mode, dark mode, or follow your device system theme.
         </p>
@@ -95,6 +96,9 @@ export function SettingsPage() {
 
       {/* Languages */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <h2 className="mb-4 text-sm font-semibold text-slate-900 dark:text-slate-100">
+          Language &amp; OCR Defaults
+        </h2>
         <div className="space-y-5">
           <div>
             <label
@@ -151,9 +155,9 @@ export function SettingsPage() {
 
       {/* PWA & Storage Controls */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
           App &amp; Local Storage Controls
-        </h3>
+        </h2>
 
         <div className="mt-4 space-y-3">
           <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 p-4 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-800/50">
@@ -201,7 +205,13 @@ export function SettingsPage() {
                 Clear Processing History
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Removes saved operation metadata from local browser storage on this device.
+                Removes saved operation metadata from local browser storage on this device.{' '}
+                <Link
+                  to="/recent-activity"
+                  className="font-semibold text-blue-600 hover:underline dark:text-blue-400"
+                >
+                  Inspect recent activity
+                </Link>
               </p>
             </div>
             <button
@@ -220,7 +230,7 @@ export function SettingsPage() {
         </div>
       </section>
 
-      <PrivacyNotice />
+      <PrivacyNotice headingLevel="h2" />
     </div>
   );
 }

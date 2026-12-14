@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { HardDrive, History, RefreshCw, Trash2 } from 'lucide-react';
 import { useProcessingHistory } from '@/hooks/useProcessingHistory';
 import { StatusBadge } from '@/components/common/StatusBadge';
+import { RelatedToolsStrip } from '@/components/common/RelatedToolsStrip';
 import { formatBytes, formatRelativeDate } from '@/utils/format';
 
 export function RecentActivityPage() {
@@ -13,9 +14,9 @@ export function RecentActivityPage() {
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
               Processing Metadata History
-            </h2>
+            </h1>
             <StatusBadge tone="slate" icon={<HardDrive className="h-3 w-3" />}>
               Local Browser Storage
             </StatusBadge>
@@ -76,11 +77,11 @@ export function RecentActivityPage() {
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
               <History className="h-6 w-6" />
             </div>
-            <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="mt-4 text-base font-semibold text-slate-900 dark:text-slate-100">
               No processing activity recorded
-            </h3>
+            </h2>
             <p className="mt-1.5 max-w-md text-sm text-slate-600 dark:text-slate-400">
-              Once document processing tools are enabled in Phases 2–5, completed and cancelled job metadata will appear here locally.
+              Run any document tool in your browser and metadata for completed, failed, or cancelled operations will appear here locally.
             </p>
           </div>
         ) : (
@@ -131,6 +132,27 @@ export function RecentActivityPage() {
           </ul>
         )}
       </section>
+
+      <RelatedToolsStrip
+        heading="Start a Document Task"
+        links={[
+          {
+            label: 'Image to Text (OCR)',
+            description: 'Extract text from photos, screenshots, and scans.',
+            to: '/image-to-text',
+          },
+          {
+            label: 'PDF to Text',
+            description: 'Extract text from digital or scanned PDFs page by page.',
+            to: '/pdf-to-text',
+          },
+          {
+            label: 'PDF & Image Utilities',
+            description: 'Merge, split, rotate, compress, or create PDFs.',
+            to: '/pdf-tools',
+          },
+        ]}
+      />
     </div>
   );
 }

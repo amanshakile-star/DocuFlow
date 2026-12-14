@@ -4,6 +4,7 @@ import { WifiOff } from 'lucide-react';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
 import { MobileNav } from './MobileNav';
+import { Footer } from './Footer';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 
 export function AppLayout() {
@@ -31,9 +32,11 @@ export function AppLayout() {
           </div>
         )}
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 pb-24 sm:px-6 lg:pb-10">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">
           <Outlet />
         </main>
+
+        <Footer />
       </div>
 
       <MobileNav />

@@ -19,6 +19,7 @@ import { PptxDropzone } from '@/components/upload/PptxDropzone';
 import { ImageValidationBanner } from '@/components/upload/ImageDropzone';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { PrivacyNotice } from '@/components/common/PrivacyNotice';
+import { RelatedToolsStrip } from '@/components/common/RelatedToolsStrip';
 import { SlideThumbnailCard } from './SlideThumbnailCard';
 import { useProcessingHistory } from '@/hooks/useProcessingHistory';
 import { formatPageNumbersSummary } from '@/services/pdf/pageRangeParser';
@@ -275,9 +276,9 @@ export function PptxToPdfPage() {
               </StatusBadge>
               <StatusBadge tone="blue">pptx-browser + pdf-lib</StatusBadge>
             </div>
-            <h2 className="mt-2 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+            <h1 className="mt-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
               PowerPoint to PDF
-            </h2>
+            </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
               Preview <code>.pptx</code> slides locally, select the slides you want, and export them to PDF without uploading your presentation.
             </p>
@@ -368,9 +369,9 @@ export function PptxToPdfPage() {
             <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
                 <div className="min-w-0">
-                  <h3 className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  <h2 className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {selectedFile.name}
-                  </h3>
+                  </h2>
                   <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                     {loadedPptx.slideCount} {loadedPptx.slideCount === 1 ? 'slide' : 'slides'} ·{' '}
                     {loadedPptx.aspectRatioLabel} · {formatBytes(selectedFile.size)}
@@ -544,9 +545,9 @@ export function PptxToPdfPage() {
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
                 <div className="flex items-center gap-2">
                   <Presentation className="h-4 w-4 text-slate-500" />
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     Slides ({selectedSlides.length} of {loadedPptx.slideCount} selected)
-                  </h3>
+                  </h2>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -606,6 +607,26 @@ export function PptxToPdfPage() {
           </span>
         </div>
       )}
+
+      <RelatedToolsStrip
+        links={[
+          {
+            label: 'Merge PDF',
+            description: 'Combine your exported presentation PDF with other PDFs.',
+            to: '/pdf-tools?tool=merge',
+          },
+          {
+            label: 'Compress PDF',
+            description: 'Reduce PDF file size locally in your browser.',
+            to: '/pdf-tools?tool=compress',
+          },
+          {
+            label: 'PDF to Text',
+            description: 'Extract text from digital or image-based PDF documents.',
+            to: '/pdf-to-text',
+          },
+        ]}
+      />
 
       <PrivacyNotice compact />
     </div>

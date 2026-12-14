@@ -194,9 +194,9 @@ export function MergePdfTool() {
         <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
           <FilePlus2 className="h-5 w-5" />
         </div>
-        <h3 className="mt-3 text-sm font-semibold text-slate-900 dark:text-slate-100">
+        <h2 className="mt-3 text-sm font-semibold text-slate-900 dark:text-slate-100">
           Drop multiple PDFs here, or click to add files
-        </h3>
+        </h2>
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
           Add two or more PDFs, reorder them below, and combine into a single PDF locally.
         </p>
