@@ -209,11 +209,10 @@ export function DeletePagesTool() {
                   onClick={() => toggleDeletePage(pageNum)}
                   aria-pressed={marked}
                   aria-label={marked ? `Keep page ${pageNum}` : `Mark page ${pageNum} for deletion`}
-                  className={`flex flex-col overflow-hidden rounded-xl border p-2 text-left transition-all ${
-                    marked
+                  className={`flex flex-col overflow-hidden rounded-xl border p-2 text-left transition-all ${marked
                       ? 'border-rose-500 bg-rose-50/70 opacity-65 ring-2 ring-rose-500/20 dark:border-rose-500 dark:bg-rose-950/30'
                       : 'border-slate-200 hover:border-slate-300 dark:border-slate-800'
-                  }`}
+                    }`}
                 >
                   {loader.loaded?.pdfDoc ? (
                     <PdfPageThumbnail pdfDoc={loader.loaded.pdfDoc} pageNumber={pageNum} />

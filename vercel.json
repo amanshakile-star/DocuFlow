@@ -5,11 +5,18 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!sitemap\\.xml$|manifest\\.json$|offline\\.html$|sw\\.js$|workbox-[^/]+\\.js$|assets/|icons/|pdfjs/|tesseract/).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
     {
       "source": "/sw.js",
       "headers": [
@@ -34,4 +41,3 @@
     }
   ]
 }
-

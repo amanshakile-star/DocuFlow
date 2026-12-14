@@ -136,11 +136,10 @@ export function CompressPdfTool() {
               type="button"
               disabled={processing}
               onClick={() => setMode('lossless')}
-              className={`rounded-xl border p-3.5 text-left transition-colors ${
-                mode === 'lossless'
+              className={`rounded-xl border p-3.5 text-left transition-colors ${mode === 'lossless'
                   ? 'border-blue-600 bg-blue-50/70 dark:border-blue-500 dark:bg-blue-950/40'
                   : 'border-slate-200 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/60'
-              }`}
+                }`}
             >
               <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Lossless Structure Optimization
@@ -154,11 +153,10 @@ export function CompressPdfTool() {
               type="button"
               disabled={processing}
               onClick={() => setMode('rasterize')}
-              className={`rounded-xl border p-3.5 text-left transition-colors ${
-                mode === 'rasterize'
+              className={`rounded-xl border p-3.5 text-left transition-colors ${mode === 'rasterize'
                   ? 'border-blue-600 bg-blue-50/70 dark:border-blue-500 dark:bg-blue-950/40'
                   : 'border-slate-200 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/60'
-              }`}
+                }`}
             >
               <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Image Re-compression (Scanned PDFs)
@@ -227,11 +225,10 @@ export function CompressPdfTool() {
           {result && (
             <div
               role="status"
-              className={`space-y-3 rounded-xl border p-4 text-xs ${
-                result.isSmaller
+              className={`space-y-3 rounded-xl border p-4 text-xs ${result.isSmaller
                   ? 'border-emerald-200 bg-emerald-50 text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-200'
                   : 'border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-200'
-              }`}
+                }`}
             >
               <div className="grid gap-2 sm:grid-cols-3">
                 <div>

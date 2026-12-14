@@ -171,11 +171,10 @@ export function MergePdfTool() {
           setIsDragging(false);
           if (!processing) void addCandidateFiles(e.dataTransfer.files);
         }}
-        className={`rounded-2xl border-2 border-dashed p-6 text-center transition-colors ${
-          isDragging
+        className={`rounded-2xl border-2 border-dashed p-6 text-center transition-colors ${isDragging
             ? 'border-blue-500 bg-blue-50/70 dark:border-blue-400 dark:bg-blue-950/30'
             : 'border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900'
-        }`}
+          }`}
       >
         <input
           ref={inputRef}

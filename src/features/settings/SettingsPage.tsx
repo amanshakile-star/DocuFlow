@@ -80,11 +80,10 @@ export function SettingsPage() {
                 key={option.value}
                 type="button"
                 onClick={() => handleSave({ theme: option.value }, 'Theme updated')}
-                className={`flex flex-col items-center justify-center gap-2 rounded-xl border p-3.5 text-sm font-medium transition-all ${
-                  active
+                className={`flex flex-col items-center justify-center gap-2 rounded-xl border p-3.5 text-sm font-medium transition-all ${active
                     ? 'border-blue-600 bg-blue-50 text-blue-700 ring-1 ring-blue-600 dark:border-blue-500 dark:bg-blue-950/50 dark:text-blue-300'
                     : 'border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800'
-                }`}
+                  }`}
               >
                 <Icon className="h-4 w-4" />
                 <span>{option.label}</span>

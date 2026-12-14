@@ -191,11 +191,10 @@ export function SplitPdfTool() {
               type="button"
               disabled={processing}
               onClick={() => setMode('individual')}
-              className={`rounded-xl border p-3.5 text-left transition-colors ${
-                mode === 'individual'
+              className={`rounded-xl border p-3.5 text-left transition-colors ${mode === 'individual'
                   ? 'border-blue-600 bg-blue-50/70 dark:border-blue-500 dark:bg-blue-950/40'
                   : 'border-slate-200 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/60'
-              }`}
+                }`}
             >
               <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Individual Pages
@@ -209,11 +208,10 @@ export function SplitPdfTool() {
               type="button"
               disabled={processing}
               onClick={() => setMode('ranges')}
-              className={`rounded-xl border p-3.5 text-left transition-colors ${
-                mode === 'ranges'
+              className={`rounded-xl border p-3.5 text-left transition-colors ${mode === 'ranges'
                   ? 'border-blue-600 bg-blue-50/70 dark:border-blue-500 dark:bg-blue-950/40'
                   : 'border-slate-200 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/60'
-              }`}
+                }`}
             >
               <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Custom Page Ranges

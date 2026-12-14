@@ -59,11 +59,7 @@ describe('DocuFlow Phase 1 frontend-only foundation', () => {
     window.history.pushState({}, '', '/settings');
     render(<App />);
 
-    const appLangSelect = await screen.findByLabelText(
-      /preferred interface language/i,
-      {},
-      { timeout: 5000 },
-    );
+    const appLangSelect = await screen.findByLabelText(/preferred interface language/i);
     fireEvent.change(appLangSelect, { target: { value: 'ar' } });
 
     const ocrLangSelect = screen.getByLabelText(/default ocr language/i);
@@ -99,9 +95,7 @@ describe('DocuFlow Phase 1 frontend-only foundation', () => {
     window.history.pushState({}, '', '/recent-activity');
     render(<App />);
 
-    expect(
-      await screen.findByText('lecture-notes.pdf', {}, { timeout: 5000 }),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('lecture-notes.pdf')).toBeInTheDocument();
     expect(screen.getByText('Local Browser Storage')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /clear history/i }));

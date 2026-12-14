@@ -251,11 +251,10 @@ export function ExtractPagesTool() {
                   onClick={() => togglePage(pageNum)}
                   aria-pressed={isSelected}
                   aria-label={`Select page ${pageNum}`}
-                  className={`flex flex-col overflow-hidden rounded-xl border p-2 text-left transition-all ${
-                    isSelected
+                  className={`flex flex-col overflow-hidden rounded-xl border p-2 text-left transition-all ${isSelected
                       ? 'border-blue-600 bg-blue-50/50 ring-2 ring-blue-600/20 dark:border-blue-400 dark:bg-blue-950/30'
                       : 'border-slate-200 hover:border-slate-300 dark:border-slate-800'
-                  }`}
+                    }`}
                 >
                   {loader.loaded?.pdfDoc ? (
                     <PdfPageThumbnail pdfDoc={loader.loaded.pdfDoc} pageNumber={pageNum} />
